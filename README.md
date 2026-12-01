@@ -10,9 +10,9 @@
 ---
 
 ### Academic Integrity & Attribution Disclosure
-- **Team Project Context & Individual Contributions:** Developed as part of a student team for the undergraduate Robot Wars competition at the University of Brighton. Harry Rogers served as lead systems and firmware engineer, authoring the embedded C motor driver routines (`MovementCode.c`), ultrasonic sonar capture interrupts (`ultrasonic_driver.c`), stepper weapon sequencing (`newmain.c`), and the Proteus simulation schematics (`schematics_proteus/`).
+- **Team Project Context & Individual Contributions:** Developed as part of a student team for the undergraduate Robot Wars competition at the University of Brighton. Harry Rogers engineered the Embedded C motor driver routines (`MovementCode.c`), ultrasonic sonar ranging driver (`ultrasonic_driver.c`), stepper actuator sequencing (`newmain.c`), and the Proteus simulation schematics (`schematics_proteus/`).
 - **External & Tutorial Code:** The I2C character LCD driver (`firmware_xc8/drive_controller/lcd.c`) was adapted from a tutorial by Khaled Magdy on DeepBlueEmbedded by team member Kay Hendriksen and adapted for a 16 MHz clock.
-- **Third-Party & Vendor IP:** Compiler runtime and device peripheral registers are copyright **Microchip Technology Inc.** Simulation models and EDA schematic libraries utilize standard components from **Labcenter Electronics Proteus Design Suite**.
+- **Third-Party & Vendor IP:** Compiler runtime and device peripheral registers are copyright **Microchip Technology Inc.** Simulation models and EDA schematic libraries use standard components from **Labcenter Electronics Proteus Design Suite**.
 
 ---
 
@@ -21,7 +21,7 @@
 - **2nd Place Podium Finish** in the University of Brighton Robot Wars Tournament.
 - **First Class 82% (A+)** in Engineering Design & Robotics.
 - **Dual Motor Differential Drive:** High-torque H-bridge motor driver schematic designed and verified in **Labcenter Proteus Design Suite** (`schematics_proteus/`).
-- **Real-Time Sonar Ranging:** HC-SR04 ultrasonic sensor routines executed via hardware timer interrupts for target detection and wall evasion.
+- **Ultrasonic Sonar Ranging:** HC-SR04 trigger and echo-pulse timing routines (`ultrasonic_driver.c`) for target detection and obstacle avoidance.
 - **Embedded C Firmware:** Modular XC8 C architecture for pulse width modulation, differential steering, and auxiliary weapon actuation.
 
 ---
@@ -69,7 +69,7 @@ robot-wars/
     │   ├── MovementCode.c          # Differential drive & PWM speed control (Harry Rogers)
     │   └── lcd.c                   # HD44780 I2C LCD driver (Adapted from DeepBlueEmbedded)
     ├── ultrasonic_sonar/
-    │   └── ultrasonic_driver.c     # Precision timer-based HC-SR04 sonar driver (Harry Rogers)
+    │   └── ultrasonic_driver.c     # HC-SR04 ultrasonic sonar ranging driver (Harry Rogers)
     └── stepper_weapon/
         └── newmain.c               # Actuator step-sequencing and weapon trigger (Harry Rogers)
 ```
@@ -87,7 +87,7 @@ robot-wars/
 1. Open **Microchip MPLAB X IDE**.
 2. Open the project targeting the PIC microcontroller.
 3. Select **XC8** C compiler.
-4. Build the solution and flash via PICkit or simulate in Proteus with the generated `.hex` artifact.
+4. Build the solution and flash via PICkit 3 or simulate in Proteus with the generated `.hex` file.
 
 ---
 
